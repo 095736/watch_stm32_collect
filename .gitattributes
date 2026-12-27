@@ -1,0 +1,7 @@
+# 行尾策略：仓库内统一存 LF，检出时按类型还原
+#   - * text=auto   自动识别文本/二进制；二进制(hex/mp3/pdf/png)不转换
+#   - *.sh   强制 LF  否则 autocrlf 会检出成 CRLF，执行时报 \r: command not found
+#   - *.bat  强制 CRLF  cmd 按 GBK 解析，CRLF 是硬要求
+* text=auto
+*.sh   text eol=lf
+*.bat  text eol=crlf
